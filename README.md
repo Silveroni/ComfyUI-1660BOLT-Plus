@@ -13,6 +13,8 @@
 
 Measured on one GTX 1660 Ti (6 GB) with the MOSS-Image checkpoint Jib Mix Moss V4. No skipped steps, no lower CFG, no smaller image, no other model, no overclocking.
 
+**New in v1.3: Anima models are about 2× faster too**, thanks to a contribution by [@aivv73](https://github.com/aivv73). [See the timings](#anima).
+
 📄 **[Read the paper](PAPER.md)**: how it works, all experiments, what failed, and the limits.
 
 ## What the pictures look like
@@ -25,13 +27,29 @@ Same seed, same settings. Left is normal ComfyUI, right is 1660BOLT+.
 
 The pictures are not identical. Small details can move, and in some scenes larger ones do. [The paper](PAPER.md#55-image-quality) shows that normal ComfyUI changes about as much when its input is changed by a single rounding step.
 
+## Anima
+
+[@aivv73](https://github.com/aivv73) extended the attention kernel to models built like Anima (ComfyUI's Cosmos Predict2 code). Measured on our GTX 1660 Ti with [Anima Turbo v1.1 INT8 ConvRot](https://huggingface.co/wingbrother/Anima-Turbo-v1.1-int8-convrot-256-learned):
+
+| Image | Normal ComfyUI | 1660BOLT+ v1.2 | 1660BOLT+ v1.3 | Speed-up |
+|---|---|---|---|---|
+| 832×1248, 10 steps, CFG 1 | 30.7 s | 26.1 s | **15.7 s** | 2.0× |
+| 832×1248, 10 steps, CFG 1.4 | 60.0 s | 50.5 s | **29.0 s** | 2.1× |
+| 896×1152, 6 steps, CFG 1 | 19.1 s | 16.3 s | **10.2 s** | 1.9× |
+| 1408×1408, 6 steps, CFG 1 | 50.0 s | 44.8 s | **22.2 s** | 2.3× |
+
+The first row is the average of four images, the others are one image each, all with a repeated prompt. On a GTX 1660 6 GB with an Anima 2.9B Turbo model, @aivv73 measured 2.0× to 2.5× ([details](https://github.com/Silveroni/ComfyUI-1660BOLT-Plus/pull/1)). As with MOSS-Image, details of a picture can differ from normal ComfyUI's.
+
+To use it, take any Anima workflow with an INT8 ConvRot model (group size 256) and connect **1660BOLT+** between `Load Diffusion Model` and `KSampler`. MOSS-Image results are unchanged from v1.2.
+
 ## Will it work for me?
 
 | | |
 |---|---|
 | **Tested** | GTX 1660 Ti 6 GB, Linux, Python 3.12, ComfyUI 0.43.0, PyTorch 2.14.1 (CUDA 13.0), comfy-kitchen 0.2.45 |
-| **Should work, untested** | Other Turing cards without tensor cores: GTX 1660 Super, 1660, 1650 Super, 1650 |
-| **Models** | The full speed-up needs a **MOSS-Image** model in **INT8 ConvRot** format, such as Jib Mix Moss V4. Other INT8 ConvRot models may gain from the matrix and attention kernels, but none have been tested |
+| **Reported working** | GTX 1660 6 GB, Linux, PyTorch 2.11.0 (CUDA 13.0), by @aivv73 |
+| **Should work, untested** | Other Turing cards without tensor cores: GTX 1660 Super, 1650 Super, 1650 |
+| **Models** | The full speed-up needs a **MOSS-Image** model in **INT8 ConvRot** format, such as Jib Mix Moss V4. **Anima** in INT8 ConvRot format is about 2× faster. Other INT8 ConvRot models may gain from the matrix and attention kernels, but have not been tested |
 | **Not supported** | Windows (the included library is for 64-bit Linux), AMD and Intel cards, GTX 10-series and older |
 | **No benefit expected** | RTX cards. They have tensor cores and faster kernels of their own |
 
@@ -143,7 +161,7 @@ With all four off, only the INT8 matrix kernel is used. Its results are bit-for-
 
 ## Which cards and searches is this for?
 
-If you were looking for one of these, you're in the right place: ComfyUI slow on GTX 1660 Ti, speed up ComfyUI on GTX 1660 Super or GTX 1650, faster image generation on 6 GB VRAM, low VRAM Stable Diffusion alternatives on old graphics cards, INT8 without tensor cores, Turing TU116 and TU117 CUDA kernels, `dp4a` matrix multiplication, INT8 attention, MOSS-Image on GTX 16-series, Jib Mix Moss.
+If you were looking for one of these, you're in the right place: ComfyUI slow on GTX 1660 Ti, speed up ComfyUI on GTX 1660 Super or GTX 1650, faster image generation on 6 GB VRAM, low VRAM Stable Diffusion alternatives on old graphics cards, INT8 without tensor cores, Turing TU116 and TU117 CUDA kernels, `dp4a` matrix multiplication, INT8 attention, MOSS-Image on GTX 16-series, Jib Mix Moss, Anima on GTX 1660 Ti, faster Anima Turbo on 6 GB VRAM.
 
 It does not speed up Stable Diffusion 1.5, SDXL or Flux checkpoints in fp16, fp8 or GGUF format.
 
@@ -154,5 +172,7 @@ It does not speed up Stable Diffusion 1.5, SDXL or Flux checkpoints in fp16, fp8
 > Required Notice: Copyright 2026 Silveroni (1660BOLT+)
 
 Made by [Silveroni](https://github.com/Silveroni), who set the goal and the rules and tested every version, together with Claude (Anthropic), which wrote the code and ran the measurements.
+
+**Contributors:** [@aivv73](https://github.com/aivv73) added fast attention for Anima and Cosmos-style models ([#1](https://github.com/Silveroni/ComfyUI-1660BOLT-Plus/pull/1)). Contributions and results from other cards are welcome.
 
 Thanks to the authors of [ComfyUI](https://github.com/comfyanonymous/ComfyUI), comfy-kitchen, [MOSS-Image](https://github.com/OpenMOSS/MOSS-Image) and Jib Mix.

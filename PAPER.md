@@ -161,7 +161,7 @@ So in these tests, 1660BOLT+ changes the output about as much as rounding noise 
 
 ## 7. Limitations
 
-- One card, one computer, one model. Other GTX 16-series cards should behave similarly, but nobody has tested them.
+- One card, one computer, one model. Other GTX 16-series cards should behave similarly, but nobody had tested them when this was written. Since then, a user reported v1.2 working on a GTX 1660, and v1.3 added Anima models ([README](README.md#anima)).
 - The included library is for Linux only.
 - Four scenes are good evidence about quality, not proof. SSIM measures difference, not beauty, and our visual check was not a blind study.
 - The number of runs per test is small, three to five for the main numbers.
