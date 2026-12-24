@@ -1,0 +1,18 @@
+{
+ "portrait": {
+  "bolt": 0.966,
+  "nudge": 0.976
+ },
+ "diner": {
+  "bolt": 0.9,
+  "nudge": 0.884
+ },
+ "library": {
+  "bolt": 0.541,
+  "nudge": 0.535
+ },
+ "anime": {
+  "bolt": 0.896,
+  "nudge": 0.837
+ }
+}
