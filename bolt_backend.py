@@ -127,9 +127,19 @@ def _attention_int8(q, k, v, heads):
 
 def attention_override(func, q, k, v, heads, *args, **kwargs):
     # everything but long unmasked float32 attention with 128 dims per head stays with ComfyUI
-    if (args or kwargs.get("mask") is not None or kwargs.get("skip_reshape") or kwargs.get("skip_output_reshape") or kwargs.get("scale") is not None
-            or kwargs.get("low_precision_attention", True) is False or q.dtype != torch.float32 or q.shape[-1] != heads * 128 or k.shape[-1] != heads * 128
-            or q.shape[1] < 256):
+    if (args or kwargs.get("mask") is not None or kwargs.get("skip_output_reshape") or kwargs.get("scale") is not None
+            or kwargs.get("low_precision_attention", True) is False
+            or any(t.dtype != torch.float32 for t in (q, k, v))):
+        return func(q, k, v, heads, *args, **kwargs)
+    if kwargs.get("skip_reshape"):
+        # [B, H, S, 128] layout (e.g. Cosmos/Anima self-attention); keep short text cross-attention on ComfyUI's fp32 path
+        if (any(t.ndim != 4 or t.shape[1] != heads or t.shape[3] != 128 for t in (q, k, v))
+                or q.shape[0] != k.shape[0] or k.shape[0] != v.shape[0] or k.shape[2] != v.shape[2]
+                or q.shape[2] < 256 or k.shape[2] < 256):
+            return func(q, k, v, heads, *args, **kwargs)
+        q, k, v = (t.transpose(1, 2).reshape(t.shape[0], t.shape[2], heads * 128).contiguous() for t in (q, k, v))
+        return (_attention_int8 if _int8_attention else _attention)(q, k, v, heads)
+    if q.shape[-1] != heads * 128 or k.shape[-1] != heads * 128 or q.shape[1] < 256:
         return func(q, k, v, heads, *args, **kwargs)
     if v.stride(2) != 1 or v.stride(1) % 4 or v.data_ptr() % 16:
         v = v.contiguous()
