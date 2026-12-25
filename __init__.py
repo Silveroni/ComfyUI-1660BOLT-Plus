@@ -13,7 +13,7 @@ def kernel_inputs():
         io.Boolean.Input("fast_activation", default=True, tooltip="Uses the fast route for the feed-forward activation. About 1 value in 100,000 rounds differently."),
         io.Boolean.Input("fast_attention", default=True, optional=True, tooltip="Runs attention in INT8 and half precision, over twice as fast with an error of about 1%. Turn off to use ComfyUI's attention."),
         io.Boolean.Input("int8_attention", default=True, optional=True, tooltip="Computes all of fast_attention in INT8, about a third faster with a similar error."),
-        io.Boolean.Input("fused_layers", default=True, optional=True, tooltip="Runs each layer's small steps inside the big ones, for MOSS-Image models. Needs the three switches above on."),
+        io.Boolean.Input("fused_layers", default=True, optional=True, tooltip="Runs each layer's small steps inside the big ones, for MOSS-Image and Anima/Cosmos Predict2 models. Needs the three switches above on."),
     ]
 
 

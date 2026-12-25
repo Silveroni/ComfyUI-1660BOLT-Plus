@@ -8,12 +8,15 @@ import torch
 
 import comfy.model_management
 import comfy.ops
+from comfy.ldm.cosmos.predict2 import MiniTrainDIT
 from comfy.ldm.moss_image.model import MOSSImage
 from comfy_kitchen.backends import cuda as ck_cuda
 from comfy_kitchen.backends.eager import rope as ck_eager_rope
 from comfy_kitchen.registry import registry
 from comfy_kitchen.tensor import QuantizedTensor
 from comfy_kitchen.tensor.int8_utils import _build_hadamard
+
+from . import bolt_anima
 
 BACKEND = "bolt1660plus"
 LIB_PATH = os.path.join(os.path.dirname(os.path.realpath(__file__)), "libbolt.so")
@@ -339,6 +342,18 @@ def forward_wrapper(fast_activation, fast_attention, int8_attention, fused_layer
     if fused_layers and fast_activation and fast_attention and int8_attention and isinstance(executor.class_obj, MOSSImage):
         x, timestep, context, transformer_options = args
         args = (x, timestep, context, _with_fused_blocks(executor.class_obj, transformer_options, kwargs))
+    elif fused_layers and fast_attention and int8_attention and isinstance(executor.class_obj, MiniTrainDIT):
+        x, timestep, context = args[0], args[1], args[2]
+        transformer_options = kwargs.get("transformer_options", {})
+        if bolt_anima.can_run_fused(executor.class_obj, x, timestep, context, transformer_options):
+            fps = args[3] if len(args) > 3 else kwargs.get("fps", None)
+            padding_mask = args[4] if len(args) > 4 else kwargs.get("padding_mask", None)
+            with registry.use_backend(BACKEND):
+                return bolt_anima.forward_fused(
+                    _lib, executor.class_obj, x, timestep, context,
+                    fps=fps, padding_mask=padding_mask, fast_activation=fast_activation,
+                    **kwargs,
+                )
     # functions this backend does not have still go to comfy-kitchen's usual choice
     with registry.use_backend(BACKEND):
         return executor(*args, **kwargs)
