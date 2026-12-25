@@ -1,0 +1,411 @@
+[
+ {
+  "group": "warmup",
+  "config": "ls",
+  "seed": 1,
+  "steps": 3,
+  "name": "warmup",
+  "start": 1798209881.914,
+  "seconds": 39.64,
+  "file": "warmup_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "normal",
+  "seed": 500,
+  "steps": 10,
+  "name": "headline_0_normal",
+  "start": 1798209921.97,
+  "seconds": 159.82,
+  "file": "headline_0_normal_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "full",
+  "seed": 501,
+  "steps": 10,
+  "name": "headline_1_full",
+  "start": 1798210082.215,
+  "seconds": 62.58,
+  "file": "headline_1_full_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "ls_first",
+  "seed": 502,
+  "steps": 10,
+  "name": "headline_2_ls_first",
+  "start": 1798210145.293,
+  "seconds": 41.24,
+  "file": "headline_2_ls_first_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "ls",
+  "seed": 503,
+  "steps": 10,
+  "name": "headline_3_ls",
+  "start": 1798210187.353,
+  "seconds": 38.21,
+  "file": "headline_3_ls_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "ls_fast",
+  "seed": 504,
+  "steps": 10,
+  "name": "headline_4_ls_fast",
+  "start": 1798210226.399,
+  "seconds": 35.21,
+  "file": "headline_4_ls_fast_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "ls_fast",
+  "seed": 505,
+  "steps": 10,
+  "name": "headline_5_ls_fast",
+  "start": 1798210262.442,
+  "seconds": 35.05,
+  "file": "headline_5_ls_fast_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "ls",
+  "seed": 506,
+  "steps": 10,
+  "name": "headline_6_ls",
+  "start": 1798210298.491,
+  "seconds": 38.29,
+  "file": "headline_6_ls_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "ls_first",
+  "seed": 507,
+  "steps": 10,
+  "name": "headline_7_ls_first",
+  "start": 1798210337.538,
+  "seconds": 41.34,
+  "file": "headline_7_ls_first_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "full",
+  "seed": 508,
+  "steps": 10,
+  "name": "headline_8_full",
+  "start": 1798210379.592,
+  "seconds": 61.99,
+  "file": "headline_8_full_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "normal",
+  "seed": 509,
+  "steps": 10,
+  "name": "headline_9_normal",
+  "start": 1798210441.779,
+  "seconds": 159.23,
+  "file": "headline_9_normal_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "normal",
+  "seed": 510,
+  "steps": 10,
+  "name": "headline_10_normal",
+  "start": 1798210601.185,
+  "seconds": 160.51,
+  "file": "headline_10_normal_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "full",
+  "seed": 511,
+  "steps": 10,
+  "name": "headline_11_full",
+  "start": 1798210761.867,
+  "seconds": 62.01,
+  "file": "headline_11_full_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "ls_first",
+  "seed": 512,
+  "steps": 10,
+  "name": "headline_12_ls_first",
+  "start": 1798210824.057,
+  "seconds": 40.87,
+  "file": "headline_12_ls_first_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "ls",
+  "seed": 513,
+  "steps": 10,
+  "name": "headline_13_ls",
+  "start": 1798210865.106,
+  "seconds": 37.88,
+  "file": "headline_13_ls_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "ls_fast",
+  "seed": 514,
+  "steps": 10,
+  "name": "headline_14_ls_fast",
+  "start": 1798210903.166,
+  "seconds": 34.85,
+  "file": "headline_14_ls_fast_00001_.png"
+ },
+ {
+  "group": "warmup",
+  "config": "ls",
+  "seed": 4,
+  "steps": 3,
+  "name": "warmup",
+  "sampler": "euler",
+  "scheduler": "simple",
+  "start": 1798210938.289,
+  "seconds": 27.5,
+  "file": "warmup_00002_.png"
+ },
+ {
+  "group": "settings",
+  "config": "full",
+  "seed": 700,
+  "steps": 10,
+  "name": "settings_euler_full",
+  "sampler": "euler",
+  "scheduler": "simple",
+  "start": 1798210966.545,
+  "seconds": 63.6,
+  "file": "settings_euler_full_00001_.png"
+ },
+ {
+  "group": "settings",
+  "config": "ls",
+  "seed": 700,
+  "steps": 10,
+  "name": "settings_euler_ls",
+  "sampler": "euler",
+  "scheduler": "simple",
+  "start": 1798211030.616,
+  "seconds": 37.86,
+  "file": "settings_euler_ls_00001_.png"
+ },
+ {
+  "group": "warmup",
+  "config": "ls",
+  "seed": 4,
+  "steps": 3,
+  "name": "warmup",
+  "start": 1798211068.664,
+  "seconds": 10.69,
+  "file": "warmup_00003_.png"
+ },
+ {
+  "group": "settings",
+  "config": "full",
+  "seed": 700,
+  "steps": 20,
+  "name": "settings_20steps_full",
+  "start": 1798211079.677,
+  "seconds": 120.41,
+  "file": "settings_20steps_full_00001_.png"
+ },
+ {
+  "group": "settings",
+  "config": "ls",
+  "seed": 700,
+  "steps": 20,
+  "name": "settings_20steps_ls",
+  "start": 1798211200.792,
+  "seconds": 75.43,
+  "file": "settings_20steps_ls_00001_.png"
+ },
+ {
+  "group": "warmup",
+  "config": "ls",
+  "seed": 4,
+  "steps": 3,
+  "name": "warmup",
+  "cfg": 2.5,
+  "start": 1798211276.872,
+  "seconds": 10.42,
+  "file": "warmup_00004_.png"
+ },
+ {
+  "group": "settings",
+  "config": "full",
+  "seed": 700,
+  "steps": 10,
+  "name": "settings_cfg2.5_full",
+  "cfg": 2.5,
+  "start": 1798211287.898,
+  "seconds": 60.69,
+  "file": "settings_cfg2.5_full_00001_.png"
+ },
+ {
+  "group": "settings",
+  "config": "ls",
+  "seed": 700,
+  "steps": 10,
+  "name": "settings_cfg2.5_ls",
+  "cfg": 2.5,
+  "start": 1798211348.965,
+  "seconds": 37.05,
+  "file": "settings_cfg2.5_ls_00001_.png"
+ },
+ {
+  "group": "warmup",
+  "config": "ls",
+  "seed": 4,
+  "steps": 3,
+  "name": "warmup",
+  "scheduler": "simple",
+  "family": "anima",
+  "start": 1798211387.02,
+  "seconds": 17.62,
+  "file": "warmup_00005_.png"
+ },
+ {
+  "group": "settings",
+  "config": "full",
+  "seed": 700,
+  "steps": 10,
+  "name": "settings_anima_full",
+  "scheduler": "simple",
+  "family": "anima",
+  "start": 1798211405.328,
+  "seconds": 29.09,
+  "file": "settings_anima_full_00001_.png"
+ },
+ {
+  "group": "settings",
+  "config": "ls",
+  "seed": 700,
+  "steps": 10,
+  "name": "settings_anima_ls",
+  "scheduler": "simple",
+  "family": "anima",
+  "start": 1798211435.362,
+  "seconds": 17.06,
+  "file": "settings_anima_ls_00001_.png"
+ },
+ {
+  "group": "warmup",
+  "config": "ls",
+  "seed": 5,
+  "steps": 3,
+  "name": "warmup",
+  "start": 1798211469.695,
+  "seconds": 39.21,
+  "file": "warmup_00006_.png"
+ },
+ {
+  "group": "quality",
+  "config": "ls",
+  "seed": 700,
+  "steps": 10,
+  "name": "quality_portrait_ls",
+  "start": 1798211509.117,
+  "seconds": 53.43,
+  "file": "quality_portrait_ls_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "ls",
+  "seed": 701,
+  "steps": 10,
+  "name": "quality_diner_ls",
+  "start": 1798211563.196,
+  "seconds": 52.47,
+  "file": "quality_diner_ls_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "ls",
+  "seed": 702,
+  "steps": 10,
+  "name": "quality_library_ls",
+  "start": 1798211616.446,
+  "seconds": 51.4,
+  "file": "quality_library_ls_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "ls",
+  "seed": 703,
+  "steps": 10,
+  "name": "quality_anime_ls",
+  "start": 1798211668.523,
+  "seconds": 51.16,
+  "file": "quality_anime_ls_00001_.png"
+ },
+ {
+  "group": "cfg1",
+  "config": "full",
+  "seed": 700,
+  "steps": 10,
+  "name": "quality_portrait_cfg1",
+  "cfg": 1.0,
+  "start": 1798211720.75,
+  "seconds": 48.53,
+  "file": "quality_portrait_cfg1_00001_.png"
+ },
+ {
+  "group": "cfg1",
+  "config": "full",
+  "seed": 701,
+  "steps": 10,
+  "name": "quality_diner_cfg1",
+  "cfg": 1.0,
+  "start": 1798211770.383,
+  "seconds": 44.73,
+  "file": "quality_diner_cfg1_00001_.png"
+ },
+ {
+  "group": "cfg1",
+  "config": "full",
+  "seed": 702,
+  "steps": 10,
+  "name": "quality_library_cfg1",
+  "cfg": 1.0,
+  "start": 1798211815.434,
+  "seconds": 46.5,
+  "file": "quality_library_cfg1_00001_.png"
+ },
+ {
+  "group": "cfg1",
+  "config": "full",
+  "seed": 703,
+  "steps": 10,
+  "name": "quality_anime_cfg1",
+  "cfg": 1.0,
+  "start": 1798211863.032,
+  "seconds": 48.1,
+  "file": "quality_anime_cfg1_00001_.png"
+ },
+ {
+  "group": "warmup",
+  "config": "ls",
+  "seed": 1,
+  "steps": 3,
+  "name": "warmup",
+  "start": 1798212093.81,
+  "seconds": 53.39,
+  "file": "warmup_00007_.png"
+ },
+ {
+  "group": "no_kernels",
+  "config": "ls",
+  "seed": 520,
+  "steps": 10,
+  "name": "no_kernels_0_ls",
+  "start": 1798212147.659,
+  "seconds": 91.12,
+  "file": "no_kernels_0_ls_00001_.png"
+ }
+]

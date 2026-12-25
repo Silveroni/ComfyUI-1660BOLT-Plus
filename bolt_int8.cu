@@ -3,7 +3,7 @@
 //
 // Each thread keeps a 16x8 tile of outputs in registers, so a word of w read from shared memory feeds sixteen
 // dp4a instructions and a word of x eight. 128 threads leave room for a second block per SM, which computes
-// while the first one waits for memory. Measured on a GTX 1660 Ti: 84% of the card's INT8 peak.
+// while the first one waits for memory. Measured on a GTX 1660 Ti: up to 83% of the card's INT8 peak.
 #include <cuda_runtime.h>
 #include <cuda_fp16.h>
 

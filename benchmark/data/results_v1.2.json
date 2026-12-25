@@ -1,0 +1,342 @@
+[
+ {
+  "group": "warmup",
+  "config": "full",
+  "seed": 1,
+  "steps": 3,
+  "name": "warmup",
+  "start": 1798105409.53,
+  "seconds": 44.11,
+  "file": "warmup_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "normal",
+  "seed": 500,
+  "steps": 10,
+  "name": "headline_0_normal",
+  "start": 1798105454.579,
+  "seconds": 155.45,
+  "file": "headline_0_normal_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "full",
+  "seed": 501,
+  "steps": 10,
+  "name": "headline_1_full",
+  "start": 1798105610.646,
+  "seconds": 61.74,
+  "file": "headline_1_full_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "normal",
+  "seed": 502,
+  "steps": 10,
+  "name": "headline_2_normal",
+  "start": 1798105672.719,
+  "seconds": 155.64,
+  "file": "headline_2_normal_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "full",
+  "seed": 503,
+  "steps": 10,
+  "name": "headline_3_full",
+  "start": 1798105828.59,
+  "seconds": 61.56,
+  "file": "headline_3_full_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "normal",
+  "seed": 504,
+  "steps": 10,
+  "name": "headline_4_normal",
+  "start": 1798105890.654,
+  "seconds": 155.52,
+  "file": "headline_4_normal_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "full",
+  "seed": 505,
+  "steps": 10,
+  "name": "headline_5_full",
+  "start": 1798106046.775,
+  "seconds": 63.79,
+  "file": "headline_5_full_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "full",
+  "seed": 506,
+  "steps": 10,
+  "name": "headline_6_full",
+  "start": 1798106110.842,
+  "seconds": 66.39,
+  "file": "headline_6_full_00001_.png"
+ },
+ {
+  "group": "headline",
+  "config": "full",
+  "seed": 507,
+  "steps": 10,
+  "name": "headline_7_full",
+  "start": 1798106177.92,
+  "seconds": 63.01,
+  "file": "headline_7_full_00001_.png"
+ },
+ {
+  "group": "warmup",
+  "config": "full",
+  "seed": 2,
+  "steps": 3,
+  "name": "warmup",
+  "start": 1798106241.117,
+  "seconds": 20.21,
+  "file": "warmup_00002_.png"
+ },
+ {
+  "group": "ablation",
+  "config": "normal",
+  "seed": 600,
+  "steps": 4,
+  "name": "ablation_0_normal",
+  "start": 1798106262.146,
+  "seconds": 63.64,
+  "file": "ablation_0_normal_00001_.png"
+ },
+ {
+  "group": "ablation",
+  "config": "int8_kernel",
+  "seed": 600,
+  "steps": 4,
+  "name": "ablation_0_int8_kernel",
+  "start": 1798106326.62,
+  "seconds": 49.71,
+  "file": "ablation_0_int8_kernel_00001_.png"
+ },
+ {
+  "group": "ablation",
+  "config": "fast_activation",
+  "seed": 600,
+  "steps": 4,
+  "name": "ablation_0_fast_activation",
+  "start": 1798106376.723,
+  "seconds": 44.75,
+  "file": "ablation_0_fast_activation_00001_.png"
+ },
+ {
+  "group": "ablation",
+  "config": "fast_attention",
+  "seed": 600,
+  "steps": 4,
+  "name": "ablation_0_fast_attention",
+  "start": 1798106422.143,
+  "seconds": 30.55,
+  "file": "ablation_0_fast_attention_00001_.png"
+ },
+ {
+  "group": "ablation",
+  "config": "int8_attention",
+  "seed": 600,
+  "steps": 4,
+  "name": "ablation_0_int8_attention",
+  "start": 1798106453.202,
+  "seconds": 27.8,
+  "file": "ablation_0_int8_attention_00001_.png"
+ },
+ {
+  "group": "ablation",
+  "config": "full",
+  "seed": 600,
+  "steps": 4,
+  "name": "ablation_0_full",
+  "start": 1798106481.249,
+  "seconds": 25.88,
+  "file": "ablation_0_full_00001_.png"
+ },
+ {
+  "group": "ablation",
+  "config": "full",
+  "seed": 601,
+  "steps": 4,
+  "name": "ablation_1_full",
+  "start": 1798106507.297,
+  "seconds": 26.0,
+  "file": "ablation_1_full_00001_.png"
+ },
+ {
+  "group": "ablation",
+  "config": "int8_attention",
+  "seed": 601,
+  "steps": 4,
+  "name": "ablation_1_int8_attention",
+  "start": 1798106533.481,
+  "seconds": 27.24,
+  "file": "ablation_1_int8_attention_00001_.png"
+ },
+ {
+  "group": "ablation",
+  "config": "fast_attention",
+  "seed": 601,
+  "steps": 4,
+  "name": "ablation_1_fast_attention",
+  "start": 1798106561.517,
+  "seconds": 29.91,
+  "file": "ablation_1_fast_attention_00001_.png"
+ },
+ {
+  "group": "ablation",
+  "config": "fast_activation",
+  "seed": 601,
+  "steps": 4,
+  "name": "ablation_1_fast_activation",
+  "start": 1798106591.612,
+  "seconds": 44.22,
+  "file": "ablation_1_fast_activation_00001_.png"
+ },
+ {
+  "group": "ablation",
+  "config": "int8_kernel",
+  "seed": 601,
+  "steps": 4,
+  "name": "ablation_1_int8_kernel",
+  "start": 1798106636.102,
+  "seconds": 49.62,
+  "file": "ablation_1_int8_kernel_00001_.png"
+ },
+ {
+  "group": "ablation",
+  "config": "normal",
+  "seed": 601,
+  "steps": 4,
+  "name": "ablation_1_normal",
+  "start": 1798106686.266,
+  "seconds": 65.15,
+  "file": "ablation_1_normal_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "normal",
+  "seed": 700,
+  "steps": 10,
+  "name": "quality_portrait_normal",
+  "start": 1798106752.219,
+  "seconds": 200.34,
+  "file": "quality_portrait_normal_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "normal",
+  "seed": 701,
+  "steps": 10,
+  "name": "quality_diner_normal",
+  "start": 1798106953.202,
+  "seconds": 195.58,
+  "file": "quality_diner_normal_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "normal",
+  "seed": 702,
+  "steps": 10,
+  "name": "quality_library_normal",
+  "start": 1798107149.63,
+  "seconds": 199.38,
+  "file": "quality_library_normal_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "normal",
+  "seed": 703,
+  "steps": 10,
+  "name": "quality_anime_normal",
+  "start": 1798107350.041,
+  "seconds": 202.58,
+  "file": "quality_anime_normal_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "full",
+  "seed": 700,
+  "steps": 10,
+  "name": "quality_portrait_full",
+  "start": 1798107553.575,
+  "seconds": 80.04,
+  "file": "quality_portrait_full_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "full",
+  "seed": 701,
+  "steps": 10,
+  "name": "quality_diner_full",
+  "start": 1798107634.278,
+  "seconds": 79.16,
+  "file": "quality_diner_full_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "full",
+  "seed": 702,
+  "steps": 10,
+  "name": "quality_library_full",
+  "start": 1798107714.392,
+  "seconds": 78.05,
+  "file": "quality_library_full_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "full",
+  "seed": 703,
+  "steps": 10,
+  "name": "quality_anime_full",
+  "start": 1798107792.66,
+  "seconds": 79.47,
+  "file": "quality_anime_full_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "nudge",
+  "seed": 700,
+  "steps": 10,
+  "name": "quality_portrait_nudge",
+  "start": 1798107872.819,
+  "seconds": 194.87,
+  "file": "quality_portrait_nudge_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "nudge",
+  "seed": 701,
+  "steps": 10,
+  "name": "quality_diner_nudge",
+  "start": 1798108068.71,
+  "seconds": 198.38,
+  "file": "quality_diner_nudge_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "nudge",
+  "seed": 702,
+  "steps": 10,
+  "name": "quality_library_nudge",
+  "start": 1798108268.08,
+  "seconds": 204.92,
+  "file": "quality_library_nudge_00001_.png"
+ },
+ {
+  "group": "quality",
+  "config": "nudge",
+  "seed": 703,
+  "steps": 10,
+  "name": "quality_anime_nudge",
+  "start": 1798108474.052,
+  "seconds": 200.16,
+  "file": "quality_anime_nudge_00001_.png"
+ }
+]

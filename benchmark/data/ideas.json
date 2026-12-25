@@ -1,0 +1,438 @@
+[
+ {
+  "idea": "All negative runs real (1660BOLT+)",
+  "family": "full",
+  "model_runs": 20,
+  "seconds": {
+   "portrait": 62.0,
+   "library": 63.1
+  },
+  "to_full": {
+   "portrait": 1.0,
+   "library": 1.0
+  },
+  "to_normal": {
+   "portrait": 0.966,
+   "library": 0.541
+  }
+ },
+ {
+  "idea": "Control: 1660BOLT+ with its first input changed by one rounding step",
+  "family": "control",
+  "model_runs": 20,
+  "seconds": {
+   "portrait": 63.8,
+   "library": 62.8
+  },
+  "to_full": {
+   "portrait": 0.977,
+   "library": 0.577
+  },
+  "to_normal": {
+   "portrait": 0.972,
+   "library": 0.446
+  }
+ },
+ {
+  "idea": "Control: one rounding step the other way",
+  "family": "control",
+  "model_runs": 20,
+  "seconds": {
+   "library": 62.2
+  },
+  "to_full": {
+   "library": 0.646
+  },
+  "to_normal": {
+   "library": 0.568
+  }
+ },
+ {
+  "idea": "Control: two rounding steps",
+  "family": "control",
+  "model_runs": 20,
+  "seconds": {
+   "library": 62.3
+  },
+  "to_full": {
+   "library": 0.723
+  },
+  "to_normal": {
+   "library": 0.582
+  }
+ },
+ {
+  "idea": "Real in steps 1 to 5, then fading",
+  "family": "fading",
+  "model_runs": 15,
+  "seconds": {
+   "portrait": 47.1,
+   "library": 48.0
+  },
+  "to_full": {
+   "portrait": 0.998,
+   "library": 0.995
+  },
+  "to_normal": {
+   "portrait": 0.966,
+   "library": 0.541
+  }
+ },
+ {
+  "idea": "Real in steps 1 to 4, then fading",
+  "family": "fading",
+  "model_runs": 14,
+  "seconds": {
+   "portrait": 44.1,
+   "library": 44.4
+  },
+  "to_full": {
+   "portrait": 0.995,
+   "library": 0.974
+  },
+  "to_normal": {
+   "portrait": 0.967,
+   "library": 0.543
+  }
+ },
+ {
+  "idea": "Real in steps 1 to 3, then fading",
+  "family": "fading",
+  "model_runs": 13,
+  "seconds": {
+   "portrait": 41.2,
+   "library": 41.2
+  },
+  "to_full": {
+   "portrait": 0.982,
+   "library": 0.902
+  },
+  "to_normal": {
+   "portrait": 0.969,
+   "library": 0.544
+  }
+ },
+ {
+  "idea": "Real in steps 1 and 2, then fading",
+  "family": "fading",
+  "model_runs": 12,
+  "seconds": {
+   "portrait": 37.7,
+   "library": 38.2
+  },
+  "to_full": {
+   "portrait": 0.958,
+   "library": 0.77
+  },
+  "to_normal": {
+   "portrait": 0.95,
+   "library": 0.521
+  }
+ },
+ {
+  "idea": "Real in step 1 only, then fading",
+  "family": "fading",
+  "model_runs": 11,
+  "seconds": {
+   "portrait": 35.7,
+   "library": 35.1
+  },
+  "to_full": {
+   "portrait": 0.896,
+   "library": 0.565
+  },
+  "to_normal": {
+   "portrait": 0.885,
+   "library": 0.478
+  }
+ },
+ {
+  "idea": "Real in steps 1 and 2, then fading slower (power 0.75)",
+  "family": "other",
+  "model_runs": 12,
+  "seconds": {
+   "portrait": 38.9,
+   "library": 38.2
+  },
+  "to_full": {
+   "portrait": 0.954,
+   "library": 0.759
+  },
+  "to_normal": {
+   "portrait": 0.951,
+   "library": 0.518
+  }
+ },
+ {
+  "idea": "Real in steps 1 and 2, then fading faster (power 1.5)",
+  "family": "other",
+  "model_runs": 12,
+  "seconds": {
+   "portrait": 38.9,
+   "library": 38.3
+  },
+  "to_full": {
+   "portrait": 0.958,
+   "library": 0.766
+  },
+  "to_normal": {
+   "portrait": 0.946,
+   "library": 0.524
+  }
+ },
+ {
+  "idea": "Real in steps 1 to 3, then left out",
+  "family": "other",
+  "model_runs": 13,
+  "seconds": {
+   "portrait": 42.1,
+   "library": 43.0
+  },
+  "to_full": {
+   "portrait": 0.979,
+   "library": 0.914
+  },
+  "to_normal": {
+   "portrait": 0.969,
+   "library": 0.548
+  }
+ },
+ {
+  "idea": "Real in steps 1 to 4, then kept at full strength",
+  "family": "other",
+  "model_runs": 14,
+  "seconds": {
+   "portrait": 43.7,
+   "library": 44.3
+  },
+  "to_full": {
+   "portrait": 0.982,
+   "library": 0.948
+  },
+  "to_normal": {
+   "portrait": 0.956,
+   "library": 0.533
+  }
+ },
+ {
+  "idea": "Real in steps 1 to 3, then kept at full strength",
+  "family": "other",
+  "model_runs": 13,
+  "seconds": {
+   "portrait": 40.6,
+   "library": 41.2
+  },
+  "to_full": {
+   "portrait": 0.905,
+   "library": 0.808
+  },
+  "to_normal": {
+   "portrait": 0.897,
+   "library": 0.514
+  }
+ },
+ {
+  "idea": "Real in steps 1, 2, 4 and 7, kept in between",
+  "family": "other",
+  "model_runs": 14,
+  "seconds": {
+   "portrait": 45.5,
+   "library": 45.0
+  },
+  "to_full": {
+   "portrait": 0.959,
+   "library": 0.752
+  },
+  "to_normal": {
+   "portrait": 0.954,
+   "library": 0.513
+  }
+ },
+ {
+  "idea": "Real in steps 1, 3 and 6, kept in between",
+  "family": "other",
+  "model_runs": 13,
+  "seconds": {
+   "portrait": 40.9,
+   "library": 41.4
+  },
+  "to_full": {
+   "portrait": 0.88,
+   "library": 0.564
+  },
+  "to_normal": {
+   "portrait": 0.868,
+   "library": 0.491
+  }
+ },
+ {
+  "idea": "Real in steps 1, 4, 7 and 10, kept in between",
+  "family": "other",
+  "model_runs": 14,
+  "seconds": {
+   "portrait": 44.8,
+   "library": 44.5
+  },
+  "to_full": {
+   "portrait": 0.861,
+   "library": 0.538
+  },
+  "to_normal": {
+   "portrait": 0.849,
+   "library": 0.453
+  }
+ },
+ {
+  "idea": "Steps 1, 2, 4 and 7 with FasterCache's correction of coarse and fine detail",
+  "family": "other",
+  "model_runs": 14,
+  "seconds": {
+   "portrait": 44.9,
+   "library": 44.4
+  },
+  "to_full": {
+   "portrait": 0.959,
+   "library": 0.762
+  },
+  "to_normal": {
+   "portrait": 0.955,
+   "library": 0.514
+  }
+ },
+ {
+  "idea": "Steps 1, 2, 4 and 7, continuing the trend in between",
+  "family": "other",
+  "model_runs": 14,
+  "seconds": {
+   "portrait": 44.5,
+   "library": 44.3
+  },
+  "to_full": {
+   "portrait": 0.865,
+   "library": 0.665
+  },
+  "to_normal": {
+   "portrait": 0.86,
+   "library": 0.486
+  }
+ },
+ {
+  "idea": "Half-size negative run in every step",
+  "family": "other",
+  "model_runs": "10 + 20 small",
+  "seconds": {
+   "portrait": 48.3,
+   "library": 48.2
+  },
+  "to_full": {
+   "portrait": 0.895,
+   "library": 0.503
+  },
+  "to_normal": {
+   "portrait": 0.888,
+   "library": 0.408
+  }
+ },
+ {
+  "idea": "Real in steps 1 to 3, step 1 at half size, then fading",
+  "family": "other",
+  "model_runs": "12 + 1 small",
+  "seconds": {
+   "portrait": 39.8,
+   "library": 39.4
+  },
+  "to_full": {
+   "portrait": 0.968,
+   "library": 0.604
+  },
+  "to_normal": {
+   "portrait": 0.977,
+   "library": 0.582
+  }
+ },
+ {
+  "idea": "Real in steps 1 and 2, step 1 at half size, then fading",
+  "family": "other",
+  "model_runs": "11 + 1 small",
+  "seconds": {
+   "portrait": 36.6,
+   "library": 35.9
+  },
+  "to_full": {
+   "portrait": 0.946,
+   "library": 0.612
+  },
+  "to_normal": {
+   "portrait": 0.953,
+   "library": 0.558
+  }
+ },
+ {
+  "idea": "Step 1's difference remembered from another seed, real in steps 2 and 3, then fading",
+  "family": "other",
+  "model_runs": 12,
+  "seconds": {
+   "portrait": 38.9,
+   "library": 38.1
+  },
+  "to_full": {
+   "portrait": 0.968,
+   "library": 0.697
+  },
+  "to_normal": {
+   "portrait": 0.974,
+   "library": 0.484
+  }
+ },
+ {
+  "idea": "Step 1's difference remembered from another seed, real in step 2, then fading",
+  "family": "other",
+  "model_runs": 11,
+  "seconds": {
+   "portrait": 35.8,
+   "library": 35.0
+  },
+  "to_full": {
+   "portrait": 0.945,
+   "library": 0.678
+  },
+  "to_normal": {
+   "portrait": 0.954,
+   "library": 0.475
+  }
+ },
+ {
+  "idea": "1660LS+: step 1's negative run from memory, real in steps 2 and 3, then fading",
+  "family": "final",
+  "model_runs": 12,
+  "seconds": {
+   "portrait": 37.6,
+   "library": 37.8
+  },
+  "to_full": {
+   "portrait": 0.963,
+   "library": 0.733
+  },
+  "to_normal": {
+   "portrait": 0.967,
+   "library": 0.59
+  }
+ },
+ {
+  "idea": "1660LS+ at 0.96: step 1's negative run from memory, real in step 2, then fading",
+  "family": "final",
+  "model_runs": 11,
+  "seconds": {
+   "portrait": 34.3,
+   "library": 34.0
+  },
+  "to_full": {
+   "portrait": 0.947,
+   "library": 0.727
+  },
+  "to_normal": {
+   "portrait": 0.955,
+   "library": 0.553
+  }
+ }
+]

@@ -1,18 +1,58 @@
 {
- "portrait": {
-  "bolt": 0.966,
-  "nudge": 0.976
+ "anime": {
+  "to_normal": {
+   "nudge": 0.837,
+   "full": 0.896,
+   "ls": 0.897,
+   "ls_fast": 0.859,
+   "cfg1": 0.671
+  },
+  "to_full": {
+   "ls": 0.92,
+   "ls_fast": 0.875,
+   "cfg1": 0.685
+  }
  },
  "diner": {
-  "bolt": 0.9,
-  "nudge": 0.884
+  "to_normal": {
+   "nudge": 0.884,
+   "full": 0.9,
+   "ls": 0.873,
+   "ls_fast": 0.868,
+   "cfg1": 0.726
+  },
+  "to_full": {
+   "ls": 0.886,
+   "ls_fast": 0.88,
+   "cfg1": 0.74
+  }
  },
  "library": {
-  "bolt": 0.541,
-  "nudge": 0.535
+  "to_normal": {
+   "nudge": 0.535,
+   "full": 0.541,
+   "ls": 0.59,
+   "ls_fast": 0.553,
+   "cfg1": 0.456
+  },
+  "to_full": {
+   "ls": 0.733,
+   "ls_fast": 0.727,
+   "cfg1": 0.429
+  }
  },
- "anime": {
-  "bolt": 0.896,
-  "nudge": 0.837
+ "portrait": {
+  "to_normal": {
+   "nudge": 0.976,
+   "full": 0.966,
+   "ls": 0.967,
+   "ls_fast": 0.955,
+   "cfg1": 0.878
+  },
+  "to_full": {
+   "ls": 0.963,
+   "ls_fast": 0.947,
+   "cfg1": 0.883
+  }
  }
 }
