@@ -172,15 +172,18 @@ def clear_caches() -> None:
     _KV_CACHE["entries"].clear()
 
 
-if not getattr(comfy.model_management.soft_empty_cache, "_bolt_anima_hooked", False):
-    _orig_soft_empty_cache = comfy.model_management.soft_empty_cache
-
-    def _bolt_soft_empty_cache(force=False):
+def outer_sample(executor, *args, **kwargs):
+    """What is remembered belongs to one sampler: the next one may bring another LoRA, and the VAE needs the memory."""
+    clear_caches()
+    try:
+        return executor(*args, **kwargs)
+    finally:
         clear_caches()
-        return _orig_soft_empty_cache(force=force)
 
-    _bolt_soft_empty_cache._bolt_anima_hooked = True
-    comfy.model_management.soft_empty_cache = _bolt_soft_empty_cache
+
+def on_apply_hooks(*_):
+    """A LoRA that is switched or changes its strength during sampling changes what was remembered too."""
+    clear_caches()
 
 
 def _get_scratch(m: int, d: int, dff: int, ctx_m: int, ctx_k: int, heads: int, device) -> _AnimaScratch:
@@ -234,6 +237,8 @@ def can_run_fused(dm, x, timesteps, context, transformer_options) -> bool:
     if comfy.model_management.in_training:
         return False
     if x.shape[0] != 1 or x.dtype != torch.float32 or context.dtype != torch.float32:
+        return False
+    if timesteps.numel() != 1:  # one time step per video frame
         return False
     if context.shape[0] != 1 or context.shape[1] < 256 or context.shape[2] % 512 != 0:
         return False

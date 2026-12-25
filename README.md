@@ -55,18 +55,18 @@ This is not the same as turning the negative prompt off. At CFG 1 our test pictu
 
 ## Anima
 
-[@aivv73](https://github.com/aivv73) extended the attention kernel to models built like Anima (ComfyUI's Cosmos Predict2 code). Measured on our GTX 1660 Ti with [Anima Turbo v1.1 INT8 ConvRot](https://huggingface.co/wingbrother/Anima-Turbo-v1.1-int8-convrot-256-learned):
+[@aivv73](https://github.com/aivv73) extended the attention kernel and the merged layers to models built like Anima (ComfyUI's Cosmos Predict2 code). Measured on our GTX 1660 Ti with [Anima Turbo v1.1 INT8 ConvRot](https://huggingface.co/wingbrother/Anima-Turbo-v1.1-int8-convrot-256-learned):
 
 | Image | Normal ComfyUI | 1660BOLT+ | Speed-up |
 |---|---|---|---|
-| 832×1248, 10 steps, CFG 1 | 30.7 s | **15.7 s** | 2.0× |
-| 832×1248, 10 steps, CFG 1.4 | 60.0 s | **29.0 s** | 2.1× |
+| 832×1248, 10 steps, CFG 1 | 31.1 s | **14.3 s** | 2.2× |
+| 832×1248, 10 steps, CFG 1.4 | 59.6 s | **26.6 s** | 2.2× |
 | 896×1152, 6 steps, CFG 1 | 19.1 s | **10.2 s** | 1.9× |
 | 1408×1408, 6 steps, CFG 1 | 50.0 s | **22.2 s** | 2.3× |
 
-The first row is the average of four images, the others are one image each, all with a repeated prompt. On a GTX 1660 6 GB with an Anima 2.9B Turbo model, @aivv73 measured 2.0× to 2.5× ([details](https://github.com/Silveroni/ComfyUI-1660BOLT-Plus/pull/1)). As with MOSS-Image, details of a picture can differ from normal ComfyUI's.
+The first two rows are averages of two images. The last two are one image each, measured before the merged layers, which make a step about 10% faster. All with a repeated prompt. On a GTX 1660 6 GB with an Anima 2.9B Turbo model, @aivv73 measured 2.0× to 2.5× ([details](https://github.com/Silveroni/ComfyUI-1660BOLT-Plus/pull/1)). As with MOSS-Image, details of a picture can differ from normal ComfyUI's.
 
-To use it, take any Anima workflow with an INT8 ConvRot model (group size 256) and connect **1660BOLT+** between `Load Diffusion Model` and `KSampler`. **1660LS+** works there too when the CFG is above 1. In our one test at CFG 1.4 it took 17.1 s instead of 29.1 s. The picture was as good, but more of its details changed than with MOSS-Image.
+To use it, take any Anima workflow with an INT8 ConvRot model (group size 256) and connect **1660BOLT+** between `Load Diffusion Model` and `KSampler`. **1660LS+** works there too when the CFG is above 1. In our two tests at CFG 1.4 it took 16.1 s instead of 26.6 s. The pictures were as good, but more of their details changed than with MOSS-Image.
 
 ## Will it work for me?
 
@@ -185,7 +185,7 @@ Leave the switches on for full speed. Each one is there so you can compare.
 | `fast_activation` | A faster route for the feed-forward activation. About 1 value in 100,000 rounds differently |
 | `fast_attention` | Our attention kernel instead of comfy-kitchen's |
 | `int8_attention` | Does all of `fast_attention` in INT8, which is faster still |
-| `fused_layers` | Runs each layer's small steps inside the big ones. MOSS-Image only, needs the other three |
+| `fused_layers` | Runs each layer's small steps inside the big ones. For MOSS-Image and Anima, needs the other three |
 
 With all four off, only the INT8 matrix kernel is used. Its results are bit-for-bit the same as normal ComfyUI's.
 
@@ -226,6 +226,6 @@ It does not speed up Stable Diffusion 1.5, SDXL or Flux checkpoints in fp16, fp8
 
 Made by [Silveroni](https://github.com/Silveroni), who set the goal and the rules and tested every version, together with Claude (Anthropic), which wrote the code and ran the measurements.
 
-**Contributors:** [@aivv73](https://github.com/aivv73) added fast attention for Anima and Cosmos-style models ([#1](https://github.com/Silveroni/ComfyUI-1660BOLT-Plus/pull/1)). Contributions and results from other cards are welcome.
+**Contributors:** [@aivv73](https://github.com/aivv73) added fast attention ([#1](https://github.com/Silveroni/ComfyUI-1660BOLT-Plus/pull/1)) and merged layers ([#2](https://github.com/Silveroni/ComfyUI-1660BOLT-Plus/pull/2)) for Anima and Cosmos-style models. Contributions and results from other cards are welcome.
 
 Thanks to the authors of [ComfyUI](https://github.com/comfyanonymous/ComfyUI), comfy-kitchen, [MOSS-Image](https://github.com/OpenMOSS/MOSS-Image) and Jib Mix.

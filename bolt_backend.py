@@ -343,17 +343,16 @@ def forward_wrapper(fast_activation, fast_attention, int8_attention, fused_layer
         x, timestep, context, transformer_options = args
         args = (x, timestep, context, _with_fused_blocks(executor.class_obj, transformer_options, kwargs))
     elif fused_layers and fast_attention and int8_attention and isinstance(executor.class_obj, MiniTrainDIT):
-        x, timestep, context = args[0], args[1], args[2]
+        x, timestep, context = args[:3]
+        fps, padding_mask = (*args[3:5], None, None)[:2]
         transformer_options = kwargs.get("transformer_options", {})
-        if bolt_anima.can_run_fused(executor.class_obj, x, timestep, context, transformer_options):
-            fps = args[3] if len(args) > 3 else kwargs.get("fps", None)
-            padding_mask = args[4] if len(args) > 4 else kwargs.get("padding_mask", None)
+        # with enough memory ComfyUI puts both prompts into one double run, two single ones are faster here
+        runs = [(x[i:i + 1], timestep[i:i + 1], context[i:i + 1]) for i in range(x.shape[0])]
+        # another node's attention stays in charge, as for MOSS-Image
+        if (transformer_options.get("optimized_attention_override") is attention_override and (len(runs) == 1 or (fps is None and padding_mask is None))
+                and all(bolt_anima.can_run_fused(executor.class_obj, *run, transformer_options) for run in runs)):
             with registry.use_backend(BACKEND):
-                return bolt_anima.forward_fused(
-                    _lib, executor.class_obj, x, timestep, context,
-                    fps=fps, padding_mask=padding_mask, fast_activation=fast_activation,
-                    **kwargs,
-                )
+                return torch.cat([bolt_anima.forward_fused(_lib, executor.class_obj, *run, fps=fps, padding_mask=padding_mask, fast_activation=fast_activation, **kwargs) for run in runs])
     # functions this backend does not have still go to comfy-kitchen's usual choice
     with registry.use_backend(BACKEND):
         return executor(*args, **kwargs)

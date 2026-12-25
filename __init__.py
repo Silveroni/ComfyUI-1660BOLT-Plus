@@ -1,9 +1,9 @@
 import functools
 
-from comfy.patcher_extension import WrappersMP
+from comfy.patcher_extension import CallbacksMP, WrappersMP
 from comfy_api.latest import ComfyExtension, io
 
-from . import bolt_backend, ls_guidance
+from . import bolt_anima, bolt_backend, ls_guidance
 
 
 def kernel_inputs():
@@ -20,6 +20,9 @@ def kernel_inputs():
 def add_kernels(model, fast_activation, fast_attention, int8_attention, fused_layers):
     model.add_wrapper_with_key(WrappersMP.DIFFUSION_MODEL, "1660BOLT+",
                                functools.partial(bolt_backend.forward_wrapper, fast_activation, fast_attention, int8_attention, fused_layers))
+    if fused_layers:
+        model.add_wrapper_with_key(WrappersMP.OUTER_SAMPLE, "1660BOLT+", bolt_anima.outer_sample)
+        model.add_callback_with_key(CallbacksMP.ON_APPLY_HOOKS, "1660BOLT+", bolt_anima.on_apply_hooks)
     if fast_attention:
         model.model_options["transformer_options"]["optimized_attention_override"] = bolt_backend.attention_override
 
